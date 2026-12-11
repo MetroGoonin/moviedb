@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('partials/head.ejs', { title: 'Upload movie' }) %>
+    <body>
+        <%- include('partials/header.ejs') %>
+        <h1> Upload movie </h1>
+        <a href="/">Back to the list</a>
+        <% if(locals.error){ %>
+        <p class="error formItems"><%= error %></p>
+        <% } %>
+      <div class="formItems">
+        <form id="uploadForm" action="/movies" method="POST" enctype="multipart/form-data">
+            <label>Title: <input type="text" name="title" required></label>
+            <label>Release year: <input type="number" name="year" min="1500" max="2026" required></label>
+            <label>Description: <textarea name="description" rows="5" required></textarea></label>
+            <label>Genre: <input type="text" name="genre" required></label>
+            <label>Cover: <input type="file" name="cover" accept="image/*" required></label>
+             <button type="submit">Upload</button>
+         </form>
+      </div>
+
+    </body>
+</html>

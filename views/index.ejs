@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('partials/head.ejs', { title: 'Movies' }) %>
+    <body>
+        <%- include('partials/header.ejs') %>
+        <% if (locals.error) { %>
+        <p class = "error formItems"><%=  error %></p>
+        <% } %>
+    <div class="formItems">
+      <form id="searchForm" action="/" method="GET">
+      <label>Title: <input type="text" name="title" value="<%= filters.title %>"></label>
+      <label>Genre: <input type="text" name="genre" value="<%= filters.genre %>"></label>
+      <label>Minimum year <input type="number" name="minYear" value="<%= filters.minYear %>"> </label>
+      <label>Maximum year <input type="number" name="maxYear" value="<%= filters.maxYear %>"> </label>
+      <button type="submit">Search</button>
+    </form>
+    </div>
+
+        <%- include('partials/movie-list', { movies }) %>
+    </body>
+</html>

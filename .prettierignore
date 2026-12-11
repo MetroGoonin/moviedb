@@ -1,0 +1,9 @@
+# Ignore all HTML & CSS files:
+**/*.html
+**/*.css
+
+# Ignore all MD files
+**/*.md
+
+# package.json and lockfile should be updated automatically
+package*.json

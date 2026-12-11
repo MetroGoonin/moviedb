@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('partials/head.ejs', { title: movie.title }) %>
+    <body>
+        <%- include('partials/header.ejs') %>
+        <a href="/">Back to the list</a>
+        <h1><%= movie.title %> (<%= movie.releaseYear %>)</h1>
+        <img src="/uploads/<%= movie.coverFile %>" alt=" <%= movie.title %>cover" width="200" />
+        <p> <%= movie.genre %></p>
+        <p><%= movie.description %></p>
+
+        <% if (locals.saved) { %>
+        <p class="success">Review saved.</p>
+        <% } %>
+        <% if (locals.error) { %>
+        <p class="error"><%= error %></p>
+        <% } %>
+
+        <h2>Reviews</h2>
+        <% if (reviews.length === 0) { %>
+        <p>No reviews yet, be the first</p>
+        <% } %>
+        <% reviews.forEach((review) => {  %>
+        <div class="review">
+            <p><%= review.name %></p> - <%= review.rating %>/10
+            <p><%= review.reviewText %></p>
+        </div>
+        <% }); %>
+
+        <h2>Write a review</h2>
+        <div class="formItems">
+            <form id="reviewForm" action="/movies/<%= movie.movieID %>/reviews" method="POST">
+            <label>User:
+                 <select name="userId" required>
+                    <option value="">Who are you</option>
+                    <% users.forEach((user) => { %>
+                    <option value="<%= user.userID %>"><%= user.name %></option>
+                    <% }); %>
+                </select>
+            </label>
+            <label>Rating: <input type="number" name="rating" min="1" max="10" required></label>
+            <label>Review: <textarea name="review" rows="5" required></textarea></label>
+            <button type="submit">Send</button>
+        </form>
+        </div>
+
+    </body>
+</html>

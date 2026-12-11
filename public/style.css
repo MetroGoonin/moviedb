@@ -1,0 +1,105 @@
+body {
+    background-image: url("images/background.jpg");
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+header a {
+    border: solid 2px;
+    border-color: #ffffff;
+    background-color: rgba(252, 139, 222, 0.5);
+    padding: 1em;
+    border-radius: 16px;
+}
+header a:hover {
+    color:rgba(123, 0, 90, 0.5);
+    transition: 0.3s;
+}
+header span {
+    border: solid 2px;
+    border-color: #b3b3b3;
+    background-color: rgba(252, 139, 222, 0.5);
+    padding: 1em;
+    border-radius: 16px;
+}
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+header span:hover {
+    color: rgba(123, 0, 90, 0.5);
+    transition: 0.3s;
+}
+header p{
+    font-size: 30px;
+    color: pink;
+    font-weight: bold;
+    font-style: italic;
+    text-align: center;
+    animation: colorChange 6s infinite alternate ease-in-out;
+}
+@keyframes colorChange {
+    0% {
+        color: pink;
+    }
+    100% {
+        color: rgb(119, 42, 103);
+    }
+}
+.formItems{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+input,
+select,
+button,
+textarea {
+    background-color: rgba(252, 139, 222, 0.5);
+    color: black;
+    border: 1px solid white;
+    border-radius: 16px;
+    padding: 10px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: auto 1fr;   /* bal: felirat, jobb: mezo */
+    gap: 12px 16px;
+    width: 500px;
+}
+
+label {
+    display: grid;
+    grid-template-columns: subgrid;    /* a form oszlopait hasznalja, igy minden mezo egy vonalban van, ha nem lenne subgrid-el akkor ujraszamolna az autot csak a sajat erteke alapjan*/
+    grid-column: 1 / -1;               /* a label kitolti a teljes sort */
+    align-items: center;               /* a felirat a mezo fuggoleges kozepere kerul */
+}
+
+button {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+.error {
+    color: red;
+    font-weight: bold;
+}
+.success {
+    color: green;
+    font-weight: bold;
+}
+.movie,
+.review {
+    border: 1px solid white;
+    border-radius: 16px;
+    padding: 10px;
+    margin: 10px 0;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+

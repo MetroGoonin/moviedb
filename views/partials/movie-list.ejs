@@ -1,0 +1,11 @@
+<% if (movies.length === 0) { %>
+<p> No movies found.</p>
+<% } %>
+<% movies.forEach((movie) => { %>
+<div class="movie">
+    <h2><a href="/movies/<%= movie.movieID %>"><%= movie.title %></a> (<%= movie.releaseYear %>)</h2>
+    <p><%= movie.genre %></p>
+    <p><%= movie.description %></p>
+    <img src="/uploads/<%= movie.coverFile %>" alt="<%= movie.title %> cover" width="120" />
+</div>
+<% }); %>
